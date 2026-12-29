@@ -1,5 +1,5 @@
 // Faqja e vogël brenda ESP32: hapet në telefon në të njëjtin Wi-Fi ose hotspot, edhe pa internet.
-// Vetëm lexon numrat. "Nise nga zero" ndryshon vetëm numrin në këtë faqe, jo paketat e ruajtura.
+// Vetëm lexon numrat. "Nise nga zero" ndryshon vetëm numrin në këtë faqe, jo paketimet e ruajtura.
 #pragma once
 
 const char FAQJA_HTML[] PROGMEM = R"HTML(<!doctype html>
@@ -21,9 +21,9 @@ button{margin-top:26px;font-size:17px;padding:13px 24px;border:1px solid #2f6b2a
 #g{color:#b3261e;margin-top:14px;min-height:22px;font-size:16px}
 </style></head><body>
 <h1>Green Group Kosova</h1><div id="prova">Provë</div>
-<div id="n">0</div><div id="t">paketa</div>
+<div id="n">0</div><div id="t">paketime</div>
 <div id="s">Sensori i lirë</div>
-<table><tr><td>Paketa e fundit</td><td id="f">asnjë</td></tr>
+<table><tr><td>Paketimi i fundit</td><td id="f">asnjë</td></tr>
 <tr><td>Gjithsej në pajisje</td><td id="gj">0</td></tr>
 <tr><td>Presin internetin</td><td id="p">0</td></tr>
 <tr><td>Zgjatja e fundit</td><td id="z">-</td></tr>
@@ -37,15 +37,15 @@ async function lexo(){
  try{
   const c=new AbortController(),k=setTimeout(()=>c.abort(),4000);
   const d=await(await fetch('/te-dhena',{signal:c.signal,cache:'no-store'})).json();clearTimeout(k);
-  $('n').textContent=d.n;$('t').textContent=d.n==1?'paketë':'paketa';
+  $('n').textContent=d.n;$('t').textContent=d.n==1?'paketim':'paketime';
   $('gj').textContent=d.gjithsej;$('p').textContent=d.pritje;$('f').textContent=koha(d.fundit);
   $('z').textContent=d.zgjatja?(d.zgjatja/1000).toFixed(1)+' s':'-';$('k').textContent=d.shkurter;
   $('w').textContent=d.rssi>-67?'i mirë':d.rssi>-75?'mesatar':'i dobët';
-  $('s').textContent=d.sheh?'Paketë para sensorit':'Sensori i lirë';$('s').className=d.sheh?'po':'';
+  $('s').textContent=d.sheh?'Paketim para sensorit':'Sensori i lirë';$('s').className=d.sheh?'po':'';
   $('prova').style.display=d.prova?'block':'none';$('g').textContent='';
  }catch(e){$('g').textContent='S\'ka lidhje me numëruesin'}
  setTimeout(lexo,700);
 }
-async function zero(){if(confirm('Ta nis numrin nga zero? Paketat e ruajtura nuk fshihen.'))await fetch('/zero',{method:'POST'}).catch(()=>{})}
+async function zero(){if(confirm('Ta nis numrin nga zero? Paketimet e ruajtura nuk fshihen.'))await fetch('/zero',{method:'POST'}).catch(()=>{})}
 lexo();
 </script></body></html>)HTML";
