@@ -173,6 +173,9 @@ bool dergo() {
            mbuluarMs > BLLOKIM_MS ? "true" : "false", (int)WiFi.RSSI());
   t += b;
 
+  // Pas një pauze lidhja e vjetër zakonisht është mbyllur, prandaj hapet e re.
+  static uint32_t dergimiFundit = 0;
+  if (millis() - dergimiFundit > 20000UL) klienti.stop();
   http.setReuse(true);
   http.setConnectTimeout(8000);
   http.setTimeout(10000);
@@ -187,6 +190,7 @@ bool dergo() {
     Serial.printf("Dergimi deshtoi (%d)%s\n", kodi, kodi == 401 ? ": celesi nuk perputhet" : "");
     return false;
   }
+  dergimiFundit = millis();
   xSemaphoreTake(celesiSkedarit, portMAX_DELAY);
   teDerguara += n;
   if (teDerguara >= neSkedar) {  // krejt u morën: skedari zbrazet
