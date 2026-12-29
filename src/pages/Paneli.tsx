@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { AlertTriangle, CircleCheck, CirclePause, LogOut, RefreshCw, WifiOff } from 'lucide-react';
-import Shtyllat, { nr } from '../components/Shtyllat';
+import Shtyllat, { nr, paketime } from '../components/Shtyllat';
 
 type TeDhenat = {
   tani: string;
@@ -13,7 +13,7 @@ type TeDhenat = {
   pajisja: { kontakti: string; ne_pritje: number; bllokuar: boolean } | null;
 };
 
-const PESHA_KG = 0.25;
+const PER_KG = 4; // një paketim ka 250 g
 const MIN = 60_000;
 const SHPEJT = 4_000;
 const NGADALE = 20 * MIN; // kur s'ka punë dhe askush s'e prek panelin, databaza pushon
@@ -22,6 +22,8 @@ const DITET = ['E diel', 'E hënë', 'E martë', 'E mërkurë', 'E enjte', 'E pr
 const SE = ['të dielën', 'të hënën', 'të martën', 'të mërkurën', 'të enjten', 'të premten', 'të shtunën'];
 const MUAJT = ['janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor', 'korrik', 'gusht', 'shtator', 'tetor', 'nëntor', 'dhjetor'];
 const ZONA = { timeZone: 'Europe/Belgrade' } as const;
+/** 4 paketime -> 1, 30 -> 7,5 */
+const kg = (n: number) => nr(Math.floor(n / PER_KG)) + ['', ',25', ',5', ',75'][n % PER_KG];
 const ora = (d: string) => new Date(d).toLocaleTimeString('en-GB', { ...ZONA });
 const dataKosoves = (d: string) => new Date(d).toLocaleDateString('en-CA', { ...ZONA });
 
@@ -140,16 +142,16 @@ function Permbajtja({ te }: { te: TeDhenat }) {
           <span className="flex items-center gap-1.5 font-medium"><Ikona className="h-4 w-4" aria-hidden /> {statusi}</span>
         </div>
         <p className="mt-6 font-display text-7xl font-semibold tracking-tight sm:text-8xl">{nr(te.sot)}</p>
-        <p className="mt-1 text-lg">paketa sot, rreth {nr(Math.round(te.sot * PESHA_KG))} kg</p>
+        <p className="mt-1 text-lg">{paketime(te.sot)} sot, {kg(te.sot)} kg</p>
         <p className="mt-5 border-t border-white/20 pt-4 text-primary-100">
           {kur && (ndryshimi === 0 ? `Njësoj si ${kur} në këtë orë.` : `${nr(Math.abs(ndryshimi))} ${ndryshimi > 0 ? 'më shumë' : 'më pak'} se ${kur} në këtë orë.`)}
-          {te.eFundit && <> Paketa e fundit: <span className="font-medium text-white tabular-nums">{dataKosoves(te.eFundit) === dataKosoves(te.tani) ? ora(te.eFundit) : emriDites(dataKosoves(te.eFundit)).gjate}</span>.</>}
+          {te.eFundit && <> Paketimi i fundit: <span className="font-medium text-white tabular-nums">{dataKosoves(te.eFundit) === dataKosoves(te.tani) ? ora(te.eFundit) : emriDites(dataKosoves(te.eFundit)).gjate}</span>.</>}
         </p>
       </section>
 
       {te.pajisja?.bllokuar && (
         <Njoftim ikona={AlertTriangle} titulli="Diçka rri para sensorit">
-          Shiko shiritin. Paketa që ka ngecur numërohet vetëm një herë, kur të largohet.
+          Shiko shiritin. Paketimi që ka ngecur numërohet vetëm një herë, kur të largohet.
         </Njoftim>
       )}
       {te.pajisja && !online && !pushim && (
@@ -159,7 +161,7 @@ function Permbajtja({ te }: { te: TeDhenat }) {
       )}
       {te.teDyshimta > 0 && (
         <Njoftim ikona={AlertTriangle} titulli={te.teDyshimta === 1 ? 'Një kalim zgjati më shumë se zakonisht' : `${nr(te.teDyshimta)} kalime zgjatën më shumë se zakonisht`}>
-          Mund të jenë dy paketa ngjitur, ose shiriti u ndal. Secili është numëruar si një paketë.
+          Mund të jenë dy paketime ngjitur, ose shiriti u ndal. Secili kalim është numëruar si një paketim.
         </Njoftim>
       )}
 

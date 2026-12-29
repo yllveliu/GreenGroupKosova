@@ -7,6 +7,7 @@ type Props = { titulli: string; kolona: string; te: Shtylla[]; shenimet: number[
 
 /** 1671 -> 1 671 (jo të gjithë shfletuesit e njohin formatin shqip). */
 export const nr = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+export const paketime = (n: number) => (n === 1 ? 'paketim' : 'paketime');
 
 /** Kufiri i sipërm i boshtit: numër i rrumbullakët që ndahet me dy. */
 function maja(n: number) {
@@ -46,7 +47,7 @@ export default function Shtyllat({ titulli, kolona, te, shenimet }: Props) {
           <thead>
             <tr className="border-b border-slate-200 text-slate-600">
               <th className="py-2 font-medium">{kolona}</th>
-              <th className="py-2 text-right font-medium">Paketa</th>
+              <th className="py-2 text-right font-medium">Paketime</th>
             </tr>
           </thead>
           <tbody>
@@ -61,7 +62,7 @@ export default function Shtyllat({ titulli, kolona, te, shenimet }: Props) {
       ) : (
         <>
           <p className="mt-1 h-6 text-sm text-slate-600" aria-live="polite">
-            {z ? <>{z.gjate}: <strong className="text-slate-900 tabular-nums">{nr(z.n)} paketa</strong></> : 'Prek një shtyllë për ta parë numrin.'}
+            {z ? <>{z.gjate}: <strong className="text-slate-900 tabular-nums">{nr(z.n)} {paketime(z.n)}</strong></> : 'Prek një shtyllë për ta parë numrin.'}
           </p>
           <div className="mt-3 flex gap-2">
             <div className="flex h-44 w-9 shrink-0 flex-col justify-between text-right text-xs text-slate-500 tabular-nums" aria-hidden>

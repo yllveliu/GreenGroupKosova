@@ -23,7 +23,7 @@
 #include "nenshkrimi.h"
 #include "faqja.h"
 
-#define VERSIONI        "1.3"
+#define VERSIONI        "1.4"
 
 // Prova ka memorie dhe emër të vet, që të mos përzihet me paketat e vërteta.
 #define PINI_BOOT       0             // në provë edhe butoni BOOT numërohet si paketë
@@ -107,7 +107,7 @@ void ruaj(const Kalimi &k) {
   paketaFundit = millis();
   zgjatjaFundit = k.zgjatja;
   memoria.putUInt("nr", nrFundit);
-  Serial.printf("Paketa %u, %u ms, ne pritje %u\n", (unsigned)p.nr, (unsigned)p.zgjatja, (unsigned)(neSkedar - teDerguara));
+  Serial.printf("Paketimi %u, %u ms, ne pritje %u\n", (unsigned)p.nr, (unsigned)p.zgjatja, (unsigned)(neSkedar - teDerguara));
 }
 
 void detyraMemories(void *) {
@@ -238,9 +238,9 @@ void setup() {
   if (PROVA) pinMode(PINI_BOOT, INPUT_PULLUP);
   pinMode(PINI_DRITES, OUTPUT);
   hapMemorien();
-  Serial.printf("Numeruesi %s, paketa e fundit %u, ne pritje %u\n", VERSIONI, (unsigned)nrFundit, (unsigned)neSkedar);
+  Serial.printf("Numeruesi %s, paketimi i fundit %u, ne pritje %u\n", VERSIONI, (unsigned)nrFundit, (unsigned)neSkedar);
 
-  Serial.printf("Sensori ne D%d. %s\n", PINI_SENSORIT, PROVA ? "PROVE: keto paketa nuk hyjne ne numrat e fermes" : "PUNE E VERTETE");
+  Serial.printf("Sensori ne D%d. %s\n", PINI_SENSORIT, PROVA ? "PROVE: keto paketime nuk hyjne ne numrat e fermes" : "PUNE E VERTETE");
 
   // Numërimi nis para Wi-Fi, që të mos humbet asnjë paketë.
   loopGjalle = millis();
