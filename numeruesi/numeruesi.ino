@@ -23,7 +23,7 @@
 #include "nenshkrimi.h"
 #include "faqja.h"
 
-#define VERSIONI        "1.2"
+#define VERSIONI        "1.3"
 
 // Prova ka memorie dhe emër të vet, që të mos përzihet me paketat e vërteta.
 #define PINI_BOOT       0             // në provë edhe butoni BOOT numërohet si paketë
@@ -278,7 +278,8 @@ void loop() {
 
   uint32_t tani = millis();
   bool bllokuar = mbuluarMs > BLLOKIM_MS;
-  bool pune = paketaFundit && (int32_t)(tani - paketaFundit) < (int32_t)PUSHIM_PAS_MS;
+  // Pas ndezjes paketaFundit është 0, prandaj edhe 15 minutat e para quhen punë.
+  bool pune = (int32_t)(tani - paketaFundit) < (int32_t)PUSHIM_PAS_MS;
   bool sinjal = sinjalPare || bllokuar != ishBllokuar || tani - sinjaliFundit > (pune ? SINJAL_PUNE_MS : SINJAL_PUSHIM_MS);
 
   if ((neSkedar > teDerguara || sinjal) && tani - provaFundit >= prit) {
