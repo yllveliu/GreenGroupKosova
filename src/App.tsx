@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Products from './components/Products';
@@ -9,6 +10,9 @@ import Footer from './components/Footer';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsConditions from './pages/TermsConditions';
 import { Routes, Route } from 'react-router-dom';
+
+// Ngarkohet vetëm kur hapet paneli, prandaj nuk e rëndon faqen për klientët.
+const Paneli = lazy(() => import('./pages/Paneli'));
 
 function HomePage() {
   return (
@@ -35,6 +39,7 @@ export default function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/terms-conditions" element={<TermsConditions />} />
+      <Route path="/paneli" element={<Suspense fallback={null}><Paneli /></Suspense>} />
     </Routes>
   );
 }
